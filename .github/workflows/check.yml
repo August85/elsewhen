@@ -1,0 +1,25 @@
+name: Check Elsewhen
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Check local HTTP server
+        run: |
+          node server.js &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:3000/ | grep Elsewhen
+          curl -fsS http://127.0.0.1:3000/api/events | grep -q Columbus
