@@ -1,0 +1,30 @@
+{
+  "name": "elsewhen",
+  "private": true,
+  "type": "module",
+  "version": "0.2.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test",
+    "ingest": "node scripts/ingest.js",
+    "seed": "node --env-file-if-exists=.env scripts/seed.js"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "d3-geo": "^3.1.1",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "2.0.2",
+    "pg": "^8.16.3",
+    "i18n-iso-countries": "^7.14.0",
+    "world-countries": "^5.1.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0"
+  }
+}
