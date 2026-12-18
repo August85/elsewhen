@@ -2,7 +2,7 @@
   "name": "elsewhen",
   "private": true,
   "type": "module",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "engines": {
     "node": ">=22.12"
   },
@@ -12,19 +12,27 @@
     "start": "node --env-file-if-exists=.env server.js",
     "test": "node --test",
     "ingest": "node scripts/ingest.js",
-    "seed": "node --env-file-if-exists=.env scripts/seed.js"
+    "seed": "node --env-file-if-exists=.env scripts/seed.js",
+    "prebuild": "node scripts/snapshots.js",
+    "predev": "node scripts/snapshots.js",
+    "preseed": "node scripts/snapshots.js",
+    "check:db": "node scripts/snapshots.js && node scripts/check-db.js"
   },
   "dependencies": {
+    "d3-geo": "^3.1.1",
+    "i18n-iso-countries": "^7.14.0",
+    "pg": "^8.16.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "d3-geo": "^3.1.1",
     "topojson-client": "^3.1.0",
     "world-atlas": "2.0.2",
-    "pg": "^8.16.3",
-    "i18n-iso-countries": "^7.14.0",
     "world-countries": "^5.1.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-postgis": "^0.3.3",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
     "vite": "^7.2.0"
   }
 }
